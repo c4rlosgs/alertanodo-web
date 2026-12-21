@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="AlertaNodo — Visibilidad pasiva de exposición externa">
+<meta property="og:description" content="Ciberseguridad defensiva 100% pasiva para MSPs y pymes. Cruce con CISA KEV, NVD y más, solo con autorización por escrito.">
+<meta property="og:url" content="https://alertanodo.com">
+<meta name="twitter:card" content="summary">
+<title>AlertaNodo</title>
+<meta name="description" content="AlertaNodo — visibilidad pasiva de exposición externa para MSPs y pymes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --navy0:#0a1322; --navy1:#0d1a30; --panel:#111f38; --panel2:#0f1c33;
+    --cyan:#01bbe8; --cyan2:#0a9fd0; --orange:#f57b0e;
+    --white:#eef3fc; --muted:#9db0ce; --line:rgba(1,187,232,0.16);
+    color-scheme: dark;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{
+    font-family:'Inter',system-ui,-apple-system,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -5%, rgba(1,187,232,0.10), transparent 70%),
+      var(--navy0);
+    color:var(--white);
+    line-height:1.5;
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1,h2,h3,.name{ font-family:'Space Grotesk',system-ui,Arial,sans-serif; }
+  a{ color:inherit; }
+
+  /* NAV */
+  nav{ position:sticky; top:0; z-index:20; background:rgba(10,19,34,0.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-in{ display:flex; align-items:center; justify-content:space-between; padding-block:14px; }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .logo-icon{ height:38px; width:auto; }
+  .name{ font-size:22px; font-weight:700; letter-spacing:-0.4px; }
+  .name b{ color:var(--cyan); font-weight:700; }
+  .nav-cta{ font-size:14px; font-weight:600; color:var(--navy0); background:var(--cyan); padding:9px 16px; border-radius:999px; text-decoration:none; white-space:nowrap; }
+
+  /* HERO */
+  .hero{ text-align:center; padding-block:64px 44px; }
+  .badge{ display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#cfe8f5; border:1px solid var(--line); background:rgba(1,187,232,0.06); padding:7px 15px; border-radius:999px; }
+  .badge .d{ width:8px; height:8px; border-radius:50%; background:var(--orange); box-shadow:0 0 10px rgba(245,123,14,0.7); }
+  .hero h1{ font-size:clamp(30px,5vw,52px); font-weight:700; letter-spacing:-1px; line-height:1.1; margin:22px auto 0; max-width:16ch; text-wrap:balance; }
+  .hero h1 .hl{ color:var(--cyan); }
+  .hero p.lead{ font-size:clamp(16px,2.2vw,20px); color:var(--muted); max-width:56ch; margin:20px auto 0; }
+  .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+  .btn{ text-decoration:none; font-weight:600; font-size:16px; padding:14px 26px; border-radius:12px; display:inline-flex; align-items:center; gap:9px; }
+  .btn.primary{ background:var(--cyan); color:var(--navy0); }
+  .btn.ghost{ border:1px solid var(--line); color:var(--white); background:rgba(255,255,255,0.02); }
+  .mailnote{ margin-top:16px; font-size:14px; color:var(--muted); }
+  .mailnote b{ color:var(--white); }
+
+  /* PILLARS */
+  section{ padding-block:40px; }
+  .sec-lbl{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--cyan); font-weight:700; text-align:center; }
+  .sec-h{ font-size:clamp(24px,3.5vw,34px); font-weight:700; text-align:center; margin-top:10px; letter-spacing:-0.5px; text-wrap:balance; }
+  .pillars{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:34px; }
+  .pill{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .pill .ic{ width:34px; height:34px; border-radius:9px; background:rgba(1,187,232,0.12); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .pill .ic .d{ width:10px; height:10px; border-radius:50%; background:var(--orange); }
+  .pill h3{ font-size:16px; font-weight:600; margin-bottom:6px; }
+  .pill p{ font-size:13.5px; color:var(--muted); }
+
+  /* STEPS */
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+  .step{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .step .num{ width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,var(--cyan2),var(--cyan)); color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:19px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .step h3{ font-size:19px; font-weight:600; margin-bottom:8px; }
+  .step p{ font-size:14.5px; color:var(--muted); }
+
+  /* COVER */
+  .cover{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:30px; }
+  .cover .c{ font-size:14px; font-weight:600; color:#cfdcf2; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 16px; display:flex; align-items:center; gap:9px; }
+  .cover .c::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--cyan); }
+
+  /* MSP */
+  .msp{ background:linear-gradient(135deg, rgba(1,187,232,0.10), rgba(245,123,14,0.06)); border:1px solid var(--line); border-radius:20px; padding:clamp(28px,5vw,48px); margin-top:14px; text-align:center; }
+  .msp h2{ font-size:clamp(22px,3.3vw,32px); font-weight:700; letter-spacing:-0.5px; }
+  .msp p{ font-size:clamp(15px,2vw,18px); color:#d3deef; max-width:60ch; margin:16px auto 0; }
+
+  /* CTA */
+  .cta-final{ text-align:center; }
+  .cta-card{ background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:clamp(32px,5vw,52px); }
+  .cta-card h2{ font-size:clamp(24px,3.5vw,36px); font-weight:700; letter-spacing:-0.5px; text-wrap:balance; }
+  .cta-card p{ color:var(--muted); font-size:17px; margin-top:14px; max-width:50ch; margin-inline:auto; }
+  .email-box{ display:inline-flex; align-items:center; gap:10px; margin-top:24px; background:var(--navy0); border:1px solid var(--line); border-radius:12px; padding:14px 22px; font-size:18px; font-weight:600; user-select:all; }
+  .email-box .d{ width:9px; height:9px; border-radius:50%; background:var(--orange); }
+
+  /* FOOTER */
+  footer{ border-top:1px solid var(--line); margin-top:30px; }
+  .foot-in{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding-block:26px; color:var(--muted); font-size:13.5px; }
+
+  @media (max-width:860px){
+    .pillars{ grid-template-columns:1fr 1fr; }
+    .steps{ grid-template-columns:1fr; }
+  }
+  @media (max-width:520px){
+    .pillars{ grid-template-columns:1fr; }
+    .nav-cta{ display:none; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" />
+          <path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" />
+          <path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <div class="name">Alerta<b>Nodo</b></div>
+    </div>
+    <a class="nav-cta" href="mailto:carlos@alertanodo.com?subject=Quiero%20saber%20m%C3%A1s%20de%20AlertaNodo">Contactar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="d"></span>Ciberseguridad defensiva · 100% pasiva</span>
+    <h1>Descubre qué tiene <span class="hl">expuesto</span> tu empresa en internet</h1>
+    <p class="lead">AlertaNodo revisa, de forma 100% pasiva y con tu autorización, todo lo que tu empresa muestra de cara al exterior, y te avisa de lo que de verdad importa, sin alarmismo.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:carlos@alertanodo.com?subject=Quiero%20una%20revisi%C3%B3n%20de%20AlertaNodo">Solicita una revisión →</a>
+      <a class="btn ghost" href="#como">Cómo funciona</a>
+    </div>
+    <p class="mailnote">o escríbenos a <b>carlos@alertanodo.com</b></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-lbl">Por qué AlertaNodo</div>
+    <h2 class="sec-h">Seguridad sin ruido y sin riesgos</h2>
+    <div class="pillars">
+      <div class="pill"><div class="ic"><span class="d"></span></div><h3>100% pasivo</h3><p>No tocamos los sistemas del cliente. Cero intrusión, cero riesgo.</p></div>
+      <div class="pill"><div class="ic"><span class="d"></span></div><h3>Riesgo real</h3><p>Cruce con catálogos oficiales siempre al día: CISA KEV, NVD, EPSS y más.</p></div>
+      <div class="pill"><div class="ic"><span class="d"></span></div><h3>Con autorización</h3><p>Solo analizamos dominios autorizados por escrito, con fecha y alcance.</p></div>
+      <div class="pill"><div class="ic"><span class="d"></span></div><h3>Sin alarmismo</h3><p>Informes claros que priorizan lo urgente. Ni vendemos miedo, ni inflamos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="sec-lbl">Cómo funciona</div>
+    <h2 class="sec-h">De la exposición al informe, en 3 pasos</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Analiza</h3><p>Identifica qué tiene la empresa expuesto en internet de forma pasiva, sin acceder a sus sistemas.</p></div>
+      <div class="step"><div class="num">2</div><h3>Cruza</h3><p>Contrasta cada hallazgo con varias fuentes de vulnerabilidades reales, priorizando lo que ya se explota hoy.</p></div>
+      <div class="step"><div class="num">3</div><h3>Avisa</h3><p>Genera un informe claro, con semáforo de riesgo, listo para actuar o enseñar al gerente del cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-lbl">Qué revisa, de forma pasiva</div>
+    <h2 class="sec-h">Toda tu superficie externa</h2>
+    <div class="cover">
+      <div class="c">Servicios y puertos expuestos</div>
+      <div class="c">Correo (SPF · DMARC · MX)</div>
+      <div class="c">Certificados públicos (CT)</div>
+      <div class="c">DNS y subdominios</div>
+      <div class="c">Paneles de gestión expuestos</div>
+      <div class="c">Tecnologías y versiones</div>
+      <div class="c">WordPress y plugins</div>
+      <div class="c">Exposición (Shodan · GreyNoise)</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="msp">
+      <h2>Pensado para MSPs</h2>
+      <p>Un servicio de valor para ofrecer a tus clientes: detecta su exposición externa, prioriza lo que de verdad importa y refuerza la relación con informes que el gerente entiende. Pensado para revisar varios clientes y emitir informes periódicos (por ejemplo mensuales), sin desplegar agentes ni tocar su infraestructura.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <div class="cta-card">
+      <h2>¿Quieres ver qué expone tu empresa?</h2>
+      <p>Te hacemos una primera revisión de un dominio que autorices y te enseñamos el informe. Sin compromiso.</p>
+      <a class="email-box" href="mailto:carlos@alertanodo.com?subject=Quiero%20una%20revisi%C3%B3n%20de%20AlertaNodo" style="text-decoration:none"><span class="d"></span>carlos@alertanodo.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="brand">
+      <svg class="logo-icon" style="height:30px" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" />
+          <path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" />
+          <path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <span style="font-weight:600;color:var(--white)">AlertaNodo</span>
+    </div>
+    <div>Visibilidad pasiva de exposición externa · carlos@alertanodo.com</div>
+  </div>
+</footer>
+</body>
+</html>
