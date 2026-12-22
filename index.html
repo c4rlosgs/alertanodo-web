@@ -53,7 +53,7 @@
   .hero{ text-align:center; padding-block:64px 44px; }
   .badge{ display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#cfe8f5; border:1px solid var(--line); background:rgba(1,187,232,0.06); padding:7px 15px; border-radius:999px; }
   .badge .d{ width:8px; height:8px; border-radius:50%; background:var(--orange); box-shadow:0 0 10px rgba(245,123,14,0.7); }
-  .hero h1{ font-size:clamp(30px,5vw,52px); font-weight:700; letter-spacing:-1px; line-height:1.1; margin:22px auto 0; max-width:16ch; text-wrap:balance; }
+  .hero h1{ font-size:clamp(30px,5vw,52px); font-weight:700; letter-spacing:-1px; line-height:1.1; margin:22px auto 0; max-width:18ch; text-wrap:balance; }
   .hero h1 .hl{ color:var(--cyan); }
   .hero p.lead{ font-size:clamp(16px,2.2vw,20px); color:var(--muted); max-width:56ch; margin:20px auto 0; }
   .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
@@ -91,6 +91,15 @@
   .msp h2{ font-size:clamp(22px,3.3vw,32px); font-weight:700; letter-spacing:-0.5px; }
   .msp p{ font-size:clamp(15px,2vw,18px); color:#d3deef; max-width:60ch; margin:16px auto 0; }
 
+  .msp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; text-align:left; }
+  .msp-item{ background:rgba(10,19,34,0.55); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .msp-item h3{ font-size:15.5px; font-weight:600; color:var(--white); margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+  .msp-item h3::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--orange); flex:0 0 auto; }
+  .msp-item p{ font-size:13.5px; color:var(--muted); margin:0; max-width:none; }
+  .msp-actions{ margin-top:24px; display:flex; justify-content:center; }
+  .btn.ghost:hover{ border-color:var(--cyan); background:rgba(1,187,232,0.08); }
+  .btn.primary:hover{ filter:brightness(1.06); }
+
   /* CTA */
   .cta-final{ text-align:center; }
   .cta-card{ background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:clamp(32px,5vw,52px); }
@@ -106,6 +115,7 @@
   @media (max-width:860px){
     .pillars{ grid-template-columns:1fr 1fr; }
     .steps{ grid-template-columns:1fr; }
+    .msp-grid{ grid-template-columns:1fr; }
   }
   @media (max-width:520px){
     .pillars{ grid-template-columns:1fr; }
@@ -135,12 +145,12 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge"><span class="d"></span>Ciberseguridad defensiva · 100% pasiva</span>
-    <h1>Descubre qué tiene <span class="hl">expuesto</span> tu empresa en internet</h1>
-    <p class="lead">AlertaNodo revisa, de forma 100% pasiva y con tu autorización, todo lo que tu empresa muestra de cara al exterior, y te avisa de lo que de verdad importa, sin alarmismo.</p>
+    <span class="badge"><span class="d"></span>Para MSPs y equipos IT · 100% pasivo</span>
+    <h1>Descubre qué tienen <span class="hl">expuesto</span> tus clientes en internet</h1>
+    <p class="lead">Visibilidad externa 100% pasiva para MSPs y pequeñas empresas de soporte IT que gestionan varias pymes. Siempre con autorización por escrito, sin instalar agentes y con informes claros, sin alarmismo.</p>
     <div class="cta-row">
       <a class="btn primary" href="mailto:carlos@alertanodo.com?subject=Quiero%20una%20revisi%C3%B3n%20de%20AlertaNodo">Solicita una revisión →</a>
-      <a class="btn ghost" href="#como">Cómo funciona</a>
+      <a class="btn ghost" href="/ejemplo-informe-expres.pdf" target="_blank" rel="noopener">Ver ejemplo de informe (PDF)</a>
     </div>
     <p class="mailnote">o escríbenos a <b>carlos@alertanodo.com</b></p>
   </div>
@@ -192,7 +202,24 @@
   <div class="wrap">
     <div class="msp">
       <h2>Pensado para MSPs</h2>
-      <p>Un servicio de valor para ofrecer a tus clientes: detecta su exposición externa, prioriza lo que de verdad importa y refuerza la relación con informes que el gerente entiende. Pensado para revisar varios clientes y emitir informes periódicos (por ejemplo mensuales), sin desplegar agentes ni tocar su infraestructura.</p>
+      <p>Un servicio de valor para ofrecer a tus clientes: revisa la exposición externa de varias pymes, prioriza lo urgente y entrega informes claros que el gerente entiende.</p>
+      <div class="msp-grid">
+        <div class="msp-item">
+          <h3>Marca blanca en 1 clic</h3>
+          <p>Los informes salen con tu logotipo y tu nombre comercial, listos para entregar a un cliente o llevar a una primera reunión.</p>
+        </div>
+        <div class="msp-item">
+          <h3>Sin agentes ni intrusión</h3>
+          <p>Visibilidad externa 100% pasiva sobre dominios autorizados por escrito, sin desplegar software ni tocar su infraestructura.</p>
+        </div>
+        <div class="msp-item">
+          <h3>Complementa, no sustituye</h3>
+          <p>Aporta una radiografía externa clara y rápida que complementa —no sustituye— a un pentest o a una auditoría interna.</p>
+        </div>
+      </div>
+      <div class="msp-actions">
+        <a class="btn ghost" href="/ejemplo-informe-expres.pdf" target="_blank" rel="noopener">Ver ejemplo de informe (PDF)</a>
+      </div>
     </div>
   </div>
 </section>
