@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un patrón que conviene revisar: los entornos de pruebas, entre los sitios comprometidos | AlertaNodo</title>
+<meta name="description" content="Censys documentó una campaña contra plugins de subida de archivos en WordPress. En los resultados del informe, entre los 7 sitios que ejecutaron código del atacante había entornos de pruebas, demo o desarrollo.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Un patrón que conviene revisar: los entornos de pruebas, entre los sitios comprometidos">
+<meta property="og:description" content="Censys documentó una campaña contra plugins de subida de archivos en WordPress. En los resultados del informe, entre los 7 sitios que ejecutaron código del atacante había entornos de pruebas, demo o desarrollo.">
+<meta property="og:url" content="https://alertanodo.com/blog/entornos-prueba-wordpress-exposicion.html">
+<link rel="canonical" href="https://alertanodo.com/blog/entornos-prueba-wordpress-exposicion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --navy0:#0a1322; --navy1:#0d1a30; --panel:#111f38;
+    --cyan:#01bbe8; --cyan2:#0a9fd0; --orange:#f57b0e;
+    --white:#eef3fc; --muted:#9db0ce; --line:rgba(1,187,232,0.16);
+    color-scheme: dark;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Inter',system-ui,Arial,sans-serif; background:var(--navy0); color:var(--white); line-height:1.65; }
+  .wrap{ max-width:760px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1,h2,h3,.name{ font-family:'Space Grotesk',system-ui,Arial,sans-serif; }
+  a{ color:var(--cyan); }
+
+  nav{ border-bottom:1px solid var(--line); background:rgba(10,19,34,0.9); }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:14px var(--gutter); display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
+  .logo-icon{ height:34px; width:auto; }
+  .bname{ font-size:20px; font-weight:700; letter-spacing:-0.4px; }
+  .bname b{ color:var(--cyan); font-weight:700; }
+  .nav-links a{ color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; margin-left:18px; }
+  .nav-links a:hover{ color:var(--white); }
+
+  article{ padding-block:44px 20px; }
+  .crumb{ font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .crumb a{ color:var(--muted); text-decoration:none; }
+  .tag-line{ font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); }
+  h1{ font-size:clamp(27px,4.2vw,38px); font-weight:700; line-height:1.15; letter-spacing:-0.8px; margin:12px 0 14px; text-wrap:balance; }
+  .meta{ font-size:14px; color:var(--muted); margin-bottom:26px; }
+
+  article p{ font-size:17px; margin-bottom:18px; color:#dbe4f3; }
+  article h2{ font-size:23px; font-weight:700; margin:34px 0 14px; letter-spacing:-0.3px; }
+  article strong{ color:var(--white); }
+  .lead{ font-size:18.5px !important; color:#e7edf7 !important; }
+
+  .box{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:22px 0; }
+  .box.si{ border-left:4px solid var(--cyan); }
+  .box .h{ font-weight:700; color:#fff; margin-bottom:6px; font-size:16px; }
+  .box p{ font-size:15.5px; margin-bottom:0; color:#cdd9ec; }
+
+  ol.checks{ margin:14px 0 18px 2px; padding:0; list-style:none; counter-reset:c; }
+  ul.pts{ margin:14px 0 18px 2px; padding:0; list-style:none; }
+  ul.pts li{ position:relative; padding-left:24px; margin-bottom:11px; font-size:16.5px; color:#dbe4f3; }
+  ul.pts li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:50%; background:var(--orange); }
+  article code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; color:#7fd8f2; background:rgba(1,187,232,0.08); padding:1px 5px; border-radius:5px; }
+  ol.checks li{ position:relative; padding-left:42px; margin-bottom:14px; font-size:16.5px; color:#dbe4f3; }
+  ol.checks li::before{ counter-increment:c; content:counter(c); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--cyan2),var(--cyan)); color:#04121f; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+  .cta{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px; text-align:center; margin:36px 0 10px; }
+  .cta h3{ font-size:22px; font-weight:700; }
+  .cta p{ color:var(--muted); font-size:15px; margin:10px 0 18px; }
+  .btn{ display:inline-block; text-decoration:none; font-weight:600; font-size:16px; padding:13px 24px; border-radius:11px; background:var(--cyan); color:var(--navy0); }
+  .srcs{ font-size:13px; color:var(--muted); border-top:1px solid var(--line); margin-top:30px; padding-top:18px; }
+  .srcs a{ color:var(--cyan2); }
+  .disc{ font-size:12.5px; color:#6f819e; margin-top:16px; font-style:italic; }
+
+  footer{ border-top:1px solid var(--line); margin-top:30px; }
+  .foot-in{ max-width:1080px; margin:0 auto; padding:24px var(--gutter); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" /><path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" /><path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <span class="bname">Alerta<b>Nodo</b></span>
+    </a>
+    <div class="nav-links"><a href="/blog/">Blog</a><a href="/">Inicio</a></div>
+  </div>
+</nav>
+
+<article class="wrap">
+  <div class="crumb"><a href="/">Inicio</a> › <a href="/blog/">Blog</a> › Radar de seguridad</div>
+  <div class="tag-line">Radar de seguridad</div>
+  <h1>Un patrón que conviene revisar: los entornos de pruebas, entre los sitios comprometidos</h1>
+  <div class="meta"><time datetime="2026-12-25">Publicado el 25 de diciembre de 2026</time> · por Carlos Gil, AlertaNodo · 4 min de lectura</div>
+
+  <p class="lead">Entre el 12 y el 23 de diciembre de 2026, <a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/" target="_blank" rel="noopener">Censys documentó una campaña masiva</a> lanzada desde un cortafuegos asociado a una red universitaria de Indonesia contra sitios WordPress. El operador analizó 325.000 dominios, identificó 32.040 webs con WordPress y buscó fallos de subida de archivos sin autenticación en 13 plugins y el núcleo de WordPress (14 CVE de 2026, además de otros plugins sin CVE). En los resultados que documenta el informe, 7 sitios ejecutaron código del atacante (6 acabaron con una puerta trasera web activa y 1 ejecutó únicamente un archivo de prueba) y otros 12 nombres de host almacenaron archivos subidos sin ejecutarlos.</p>
+  <p>El volumen de aciertos fue muy bajo respecto al barrido total, pero el detalle de qué eran esos sitios afectados deja un patrón práctico muy claro para pymes y proveedores gestionados (MSP).</p>
+
+  <h2>Qué dicen exactamente los datos</h2>
+  <p>El propio informe muestra que muchos objetivos ya tenían parches aplicados en los plugins donde se pudo ver la versión: en Podlove Podcast Publisher, 182 de 187 sitios con versión visible ya corrían una versión fuera del rango afectado; y en Forminator, 12 de los 23 sitios que recibieron el intento de explotación ya estaban en la versión 1.56.2 o posterior.</p>
+  <p>Al mirar los 7 sitios donde sí se ejecutó código del atacante, aparecen 4 entornos que no eran webs de producción:</p>
+  <ul class="pts">
+    <li><strong>3 acabaron con una webshell activa:</strong> un entorno de staging de una consultora y dos sitios demo de una empresa de software.</li>
+    <li><strong>El cuarto</strong> (un entorno de desarrollo sanitario) <strong>solo ejecutó un archivo de prueba</strong> y rechazó la subida de la webshell.</li>
+  </ul>
+  <p>Además, entre los otros 12 nombres de host que almacenaron un archivo subido sin llegar a ejecutarlo, <strong>4 eran sitios de staging</strong> alojados en un proveedor de WordPress gestionado.</p>
+
+  <h2>Por qué estos entornos pueden quedarse fuera del mantenimiento</h2>
+  <p>Fuera ya de lo que documenta el informe, en la práctica es fácil que una organización tenga al día su web principal y pierda de vista webs secundarias. Como ejemplo ilustrativo, un subdominio de pruebas creado para un rediseño pasado o una demo abierta para enseñar un proyecto pueden quedarse expuestos con plugins de formularios sin actualizar.</p>
+  <p>Para un escáner automático, el dominio principal y un subdominio secundario son igual de accesibles si responden desde Internet. Si además comparten servidor, base de datos o credenciales, un entorno pensado como temporal puede abrir la puerta al resto.</p>
+
+  <h2>Parchear después no limpia lo que ya entró</h2>
+  <p>Censys observó que los scripts del operador copiaban la puerta trasera fuera de las carpetas temporales que los plugins limpian solos (por ejemplo, directamente en <code>/wp-content/</code>) y que, en el fallo de Drag and Drop Multiple File Upload for Contact Form 7 (<code>CVE-2026-5718</code>), subían un archivo <code>.htaccess</code> para reactivar la ejecución de PHP dentro de la carpeta de subidas. Por tanto, si un sitio estuvo expuesto y comprometido, actualizar el plugin cierra el fallo hacia delante, pero no elimina una webshell que ya esté instalada.</p>
+
+  <h2>Cuatro comprobaciones rápidas</h2>
+  <ol class="checks">
+    <li><strong>Haz inventario real de subdominios y webs secundarias.</strong> Revisa desde fuera si siguen abiertos entornos <code>staging.</code>, <code>dev.</code>, <code>test.</code> o <code>demo.</code>. Si ya no se usan, elimínalos; si se necesitan, restríngelos por IP o tras autenticación.</li>
+    <li><strong>Aplica el mismo calendario de parches a pruebas que a producción.</strong> Revisa especialmente plugins de formularios y subida de archivos citados en esta campaña, como Ninja Forms File Uploads (<code>CVE-2026-0740</code>), Drag and Drop Multiple File Upload for Contact Form 7 (<code>CVE-2026-5718</code>), Podlove Podcast Publisher (<code>CVE-2026-13001</code>) o Forminator (<code>CVE-2026-15748</code>, donde Censys registró almacenamiento de archivos sin ejecución).</li>
+    <li><strong>Bloquea la ejecución de PHP en las carpetas de subidas a nivel de servidor.</strong> No dependas solo de un <code>.htaccess</code> dentro de <code>wp-content/uploads</code>, ya que un fallo de escritura puede sobrescribirlo.</li>
+    <li><strong>Si tuviste un plugin afectado sin parchear, revisa archivos además de actualizar.</strong> Comprueba si han aparecido archivos <code>.php</code> o <code>.phtml</code> recientes y desconocidos en <code>/wp-content/</code> o en las carpetas de subidas.</li>
+  </ol>
+
+  <div class="cta">
+    <h3>¿Quieres ver qué expone tu organización (o tus clientes)?</h3>
+    <p>Hacemos una primera revisión pasiva de un dominio que autorices por escrito y te enseñamos el informe. Sin instalar nada y sin tocar tus sistemas.</p>
+    <a class="btn" href="mailto:carlos@alertanodo.com?subject=Revisi%C3%B3n%20pasiva%20AlertaNodo">Solicita una revisión →</a>
+  </div>
+
+  <div class="srcs">
+    <strong>Fuente principal:</strong> <a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/" target="_blank" rel="noopener">Censys — Operator mass-exploits WordPress file-upload plugins from a university firewall</a> (23 de diciembre de 2026).
+    <div class="disc">Exposición potencial ≠ vulnerabilidad confirmada. Este artículo es informativo y no sustituye una auditoría profesional.</div>
+  </div>
+</article>
+
+<footer>
+  <div class="foot-in">
+    <span style="font-weight:600;color:var(--white)">AlertaNodo</span>
+    <span>Visibilidad pasiva de exposición externa · carlos@alertanodo.com</span>
+  </div>
+</footer>
+</body>
+</html>
