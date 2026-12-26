@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperCut: el parche llega el 29. Lo que puedes hacer hoy es sacarlo de internet | AlertaNodo</title>
+<meta name="description" content="PaperCut ha publicado un aviso anticipado: el parche de seguridad para PaperCut NG y MF llega el martes 29 de diciembre. Mientras se publica, el fabricante recomienda sacar de internet cualquier servidor accesible desde el exterior.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="PaperCut: el parche llega el 29. Lo que puedes hacer hoy es sacarlo de internet">
+<meta property="og:description" content="PaperCut ha publicado un aviso anticipado: el parche de seguridad para PaperCut NG y MF llega el martes 29 de diciembre. Mientras se publica, el fabricante recomienda sacar de internet cualquier servidor accesible desde el exterior.">
+<meta property="og:url" content="https://alertanodo.com/blog/papercut-parche-29-diciembre-sacarlo-de-internet.html">
+<link rel="canonical" href="https://alertanodo.com/blog/papercut-parche-29-diciembre-sacarlo-de-internet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --navy0:#0a1322; --navy1:#0d1a30; --panel:#111f38;
+    --cyan:#01bbe8; --cyan2:#0a9fd0; --orange:#f57b0e;
+    --white:#eef3fc; --muted:#9db0ce; --line:rgba(1,187,232,0.16);
+    color-scheme: dark;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Inter',system-ui,Arial,sans-serif; background:var(--navy0); color:var(--white); line-height:1.65; }
+  .wrap{ max-width:760px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1,h2,h3,.name{ font-family:'Space Grotesk',system-ui,Arial,sans-serif; }
+  a{ color:var(--cyan); }
+
+  nav{ border-bottom:1px solid var(--line); background:rgba(10,19,34,0.9); }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:14px var(--gutter); display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
+  .logo-icon{ height:34px; width:auto; }
+  .bname{ font-size:20px; font-weight:700; letter-spacing:-0.4px; }
+  .bname b{ color:var(--cyan); font-weight:700; }
+  .nav-links a{ color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; margin-left:18px; }
+  .nav-links a:hover{ color:var(--white); }
+
+  article{ padding-block:44px 20px; }
+  .crumb{ font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .crumb a{ color:var(--muted); text-decoration:none; }
+  .tag-line{ font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); }
+  h1{ font-size:clamp(27px,4.2vw,38px); font-weight:700; line-height:1.15; letter-spacing:-0.8px; margin:12px 0 14px; text-wrap:balance; }
+  .meta{ font-size:14px; color:var(--muted); margin-bottom:26px; }
+
+  article p{ font-size:17px; margin-bottom:18px; color:#dbe4f3; }
+  article h2{ font-size:23px; font-weight:700; margin:34px 0 14px; letter-spacing:-0.3px; }
+  article strong{ color:var(--white); }
+  .lead{ font-size:18.5px !important; color:#e7edf7 !important; }
+
+  .box{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:22px 0; }
+  .box.si{ border-left:4px solid var(--cyan); }
+  .box .h{ font-weight:700; color:#fff; margin-bottom:6px; font-size:16px; }
+  .box p{ font-size:15.5px; margin-bottom:0; color:#cdd9ec; }
+
+  ol.checks{ margin:14px 0 18px 2px; padding:0; list-style:none; counter-reset:c; }
+  ul.pts{ margin:14px 0 18px 2px; padding:0; list-style:none; }
+  ul.pts li{ position:relative; padding-left:24px; margin-bottom:11px; font-size:16.5px; color:#dbe4f3; }
+  ul.pts li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:50%; background:var(--orange); }
+  article code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; color:#7fd8f2; background:rgba(1,187,232,0.08); padding:1px 5px; border-radius:5px; }
+  ol.checks li{ position:relative; padding-left:42px; margin-bottom:14px; font-size:16.5px; color:#dbe4f3; }
+  ol.checks li::before{ counter-increment:c; content:counter(c); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--cyan2),var(--cyan)); color:#04121f; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+  .cta{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px; text-align:center; margin:36px 0 10px; }
+  .cta h3{ font-size:22px; font-weight:700; }
+  .cta p{ color:var(--muted); font-size:15px; margin:10px 0 18px; }
+  .btn{ display:inline-block; text-decoration:none; font-weight:600; font-size:16px; padding:13px 24px; border-radius:11px; background:var(--cyan); color:var(--navy0); }
+  .srcs{ font-size:13px; color:var(--muted); border-top:1px solid var(--line); margin-top:30px; padding-top:18px; }
+  .srcs a{ color:var(--cyan2); }
+  .disc{ font-size:12.5px; color:#6f819e; margin-top:16px; font-style:italic; }
+
+  footer{ border-top:1px solid var(--line); margin-top:30px; }
+  .foot-in{ max-width:1080px; margin:0 auto; padding:24px var(--gutter); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" /><path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" /><path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <span class="bname">Alerta<b>Nodo</b></span>
+    </a>
+    <div class="nav-links"><a href="/blog/">Blog</a><a href="/">Inicio</a></div>
+  </div>
+</nav>
+
+<article class="wrap">
+  <div class="crumb"><a href="/">Inicio</a> › <a href="/blog/">Blog</a> › Radar de seguridad</div>
+  <div class="tag-line">Radar de seguridad</div>
+  <h1>PaperCut: el parche llega el 29. Lo que puedes hacer hoy es sacarlo de internet</h1>
+  <div class="meta"><time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time> · por Carlos Gil, AlertaNodo · 4 min de lectura</div>
+
+  <p class="lead">PaperCut ha publicado un <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">aviso anticipado</a>: el próximo parche de seguridad para PaperCut NG y PaperCut MF llegará el lunes 28 de diciembre a las 23:00 UTC —las 00:00 de la madrugada del martes 29 de diciembre en España—. Mientras se publica la actualización, el fabricante recomienda sacar de internet cualquier servidor que sea accesible desde el exterior.</p>
+
+  <h2>Qué está pasando</h2>
+  <p>Según el aviso oficial del 24 de diciembre, PaperCut ha recibido informes confidenciales de grupos de inteligencia de seguridad y del laboratorio de investigación de seguridad de Anthropic sobre ataques complejos en varios pasos generados con IA contra PaperCut NG y MF. El fabricante confirma que tiene constancia de explotación dirigida (<em>targeted exploitation</em>) contra servidores accesibles desde internet.</p>
+  <p>PaperCut aún no ha publicado los identificadores CVE ni el detalle técnico de la cadena de vulnerabilidades —lo hará junto con el boletín al publicar la actualización—.</p>
+  <p>PaperCut avisa antes del parche porque, según explica, el sector está viendo que bots automatizados aplican ingeniería inversa a las correcciones en un plazo de 24 a 48 horas. También cree probable que el ataque se haya hecho coincidir con estas fechas, cuando hay menos personal.</p>
+
+  <h2>Qué productos y versiones están afectados</h2>
+  <ul class="pts">
+    <li><strong>Afectados:</strong> PaperCut NG y PaperCut MF. No usar alguna función concreta del servidor no protege.</li>
+    <li><strong>No afectados:</strong> PaperCut Hive, PaperCut Pocket, Mobility Print y Print Deploy.</li>
+    <li><strong>Versiones corregidas que saldrán el 29:</strong> 26.0.8 y 25.0.15.</li>
+    <li><strong>Versiones recientes también afectadas:</strong> quienes actualizaron a 26.0.7 o 25.0.14 tras el boletín del 10 de diciembre tendrán que volver a actualizar.</li>
+    <li><strong>Rama 24 y anteriores:</strong> PaperCut indica que no es técnicamente viable portar estas correcciones a la versión 24 o anteriores; recomienda subir a la rama 26 cuanto antes y aplicar la 26.0.8 en cuanto esté disponible.</li>
+  </ul>
+
+  <h2>Qué hacer hoy, antes de que salga el parche</h2>
+  <ol class="checks">
+    <li><strong>Comprobar si el servidor es accesible desde internet.</strong> Revisar reglas de cortafuegos, redirecciones de puertos, proxies inversos, balanceadores de carga y servicios publicados. Incluso si se cree que es interno, conviene confirmarlo para descartar puertos abiertos por error.</li>
+    <li><strong>Bloquear todo el acceso entrante desde internet.</strong> Cortar temporalmente las conexiones entrantes hacia el servidor de PaperCut en el cortafuegos, también cuando pase por un proxy inverso. PaperCut recomienda cortar ese acceso incluso si el servidor da servicio a una pasarela de pago, reconociendo que puede suponer una molestia temporal. Un proxy inverso por sí solo no protege, y ocultar la dirección o cambiar el puerto tampoco sirve.</li>
+    <li><strong>Usar VPN para administración o acceso remoto.</strong> Si hace falta operar el servidor a distancia, hacerlo únicamente a través de VPN. Si el servidor está en red interna compartida con invitados, estudiantes o dispositivos no gestionados, restringir quién puede llegar a él.</li>
+    <li><strong>Reservar ventana de mantenimiento.</strong> Planificar la actualización a 26.0.8 o 25.0.15 nada más publicarse el martes 29.</li>
+  </ol>
+
+  <h2>Qué revisar ya en tu servidor (indicadores de compromiso)</h2>
+  <ul class="pts">
+    <li>Cuentas de administrador o de usuario desconocidas en PaperCut.</li>
+    <li>Registros de la aplicación que muestren cuentas creadas y borradas después, o cambios inesperados en permisos de administrador.</li>
+    <li>Acciones de escaneo, <em>Site Servers</em> o cambios de configuración que tu equipo no haya hecho.</li>
+    <li>Archivos de plugin desconocidos en <code>[directorio de instalación]/server/lib-ext/</code>.</li>
+    <li>Un archivo <code>server.log</code> ausente, recortado o editado.</li>
+    <li>Reinicios del servicio sin explicación.</li>
+    <li>Conexiones salientes desde el servidor de aplicaciones hacia direcciones desconocidas.</li>
+    <li>Alertas de la protección de equipos (EDR/antivirus) o de monitorización de red (WAF, SIEM, IDS/IPS) relacionadas con el servidor de aplicaciones de PaperCut.</li>
+  </ul>
+
+  <h2>Si se sospecha compromiso</h2>
+  <p>PaperCut recomienda asegurar las copias de seguridad actuales, borrar y reconstruir por completo el servidor de aplicaciones desde cero y restaurar una copia limpia anterior a la actividad sospechosa.</p>
+  <p>Además, conviene activar los procedimientos internos de respuesta a incidentes de tu organización.</p>
+
+  <div class="box si">
+    <div class="h">Nota de actualización</div>
+    <p>Actualizaremos este artículo el martes 29 de diciembre cuando PaperCut publique los parches 26.0.8 y 25.0.15 junto con el boletín técnico y los CVE oficiales.</p>
+  </div>
+
+  <div class="cta">
+    <h3>¿Quieres ver qué expone tu organización (o tus clientes)?</h3>
+    <p>Hacemos una primera revisión pasiva de un dominio que autorices por escrito y te enseñamos el informe. Sin instalar nada y sin tocar tus sistemas.</p>
+    <a class="btn" href="mailto:carlos@alertanodo.com?subject=Revisi%C3%B3n%20pasiva%20AlertaNodo">Solicita una revisión →</a>
+  </div>
+
+  <div class="srcs">
+    <strong>Fuente principal:</strong> <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">PaperCut — Advance notice: PaperCut NG/MF security update scheduled for Tuesday, 29 December 2026</a> (24 de diciembre de 2026).
+    <div class="disc">Exposición potencial ≠ vulnerabilidad confirmada. Este artículo es informativo y no sustituye una auditoría profesional.</div>
+  </div>
+</article>
+
+<footer>
+  <div class="foot-in">
+    <span style="font-weight:600;color:var(--white)">AlertaNodo</span>
+    <span>Visibilidad pasiva de exposición externa · carlos@alertanodo.com</span>
+  </div>
+</footer>
+</body>
+</html>
