@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qué delatan tus subdominios y certificados públicos olvidados (sin tocar ningún servidor) | AlertaNodo</title>
+<meta name="description" content="Guía práctica para empezar un inventario de subdominios con los registros públicos de Certificate Transparency y tu zona DNS, sin tocar ningún servidor.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Qué delatan tus subdominios y certificados públicos olvidados (sin tocar ningún servidor)">
+<meta property="og:description" content="Guía práctica para empezar un inventario de subdominios con los registros públicos de Certificate Transparency y tu zona DNS, sin tocar ningún servidor.">
+<meta property="og:url" content="https://alertanodo.com/blog/subdominios-certificados-publicos-olvidados.html">
+<link rel="canonical" href="https://alertanodo.com/blog/subdominios-certificados-publicos-olvidados.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --navy0:#0a1322; --navy1:#0d1a30; --panel:#111f38;
+    --cyan:#01bbe8; --cyan2:#0a9fd0; --orange:#f57b0e;
+    --white:#eef3fc; --muted:#9db0ce; --line:rgba(1,187,232,0.16);
+    color-scheme: dark;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Inter',system-ui,Arial,sans-serif; background:var(--navy0); color:var(--white); line-height:1.65; }
+  .wrap{ max-width:760px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1,h2,h3,.name{ font-family:'Space Grotesk',system-ui,Arial,sans-serif; }
+  a{ color:var(--cyan); }
+
+  nav{ border-bottom:1px solid var(--line); background:rgba(10,19,34,0.9); }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:14px var(--gutter); display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
+  .logo-icon{ height:34px; width:auto; }
+  .bname{ font-size:20px; font-weight:700; letter-spacing:-0.4px; }
+  .bname b{ color:var(--cyan); font-weight:700; }
+  .nav-links a{ color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; margin-left:18px; }
+  .nav-links a:hover{ color:var(--white); }
+
+  article{ padding-block:44px 20px; }
+  .crumb{ font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .crumb a{ color:var(--muted); text-decoration:none; }
+  .tag-line{ font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); }
+  h1{ font-size:clamp(27px,4.2vw,38px); font-weight:700; line-height:1.15; letter-spacing:-0.8px; margin:12px 0 14px; text-wrap:balance; }
+  .meta{ font-size:14px; color:var(--muted); margin-bottom:26px; }
+
+  article p{ font-size:17px; margin-bottom:18px; color:#dbe4f3; }
+  article h2{ font-size:23px; font-weight:700; margin:34px 0 14px; letter-spacing:-0.3px; }
+  article strong{ color:var(--white); }
+  .lead{ font-size:18.5px !important; color:#e7edf7 !important; }
+
+  .box{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:22px 0; }
+  .box.si{ border-left:4px solid var(--cyan); }
+  .box .h{ font-weight:700; color:#fff; margin-bottom:6px; font-size:16px; }
+  .box p{ font-size:15.5px; margin-bottom:0; color:#cdd9ec; }
+
+  ol.checks{ margin:14px 0 18px 2px; padding:0; list-style:none; counter-reset:c; }
+  ul.pts{ margin:14px 0 18px 2px; padding:0; list-style:none; }
+  ul.pts li{ position:relative; padding-left:24px; margin-bottom:11px; font-size:16.5px; color:#dbe4f3; }
+  ul.pts li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:50%; background:var(--orange); }
+  article code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; color:#7fd8f2; background:rgba(1,187,232,0.08); padding:1px 5px; border-radius:5px; }
+  ol.checks li{ position:relative; padding-left:42px; margin-bottom:14px; font-size:16.5px; color:#dbe4f3; }
+  ol.checks li::before{ counter-increment:c; content:counter(c); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--cyan2),var(--cyan)); color:#04121f; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+  .cta{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px; text-align:center; margin:36px 0 10px; }
+  .cta h3{ font-size:22px; font-weight:700; }
+  .cta p{ color:var(--muted); font-size:15px; margin:10px 0 18px; }
+  .btn{ display:inline-block; text-decoration:none; font-weight:600; font-size:16px; padding:13px 24px; border-radius:11px; background:var(--cyan); color:var(--navy0); }
+  .srcs{ font-size:13px; color:var(--muted); border-top:1px solid var(--line); margin-top:30px; padding-top:18px; }
+  .srcs a{ color:var(--cyan2); }
+  .disc{ font-size:12.5px; color:#6f819e; margin-top:16px; font-style:italic; }
+
+  footer{ border-top:1px solid var(--line); margin-top:30px; }
+  .foot-in{ max-width:1080px; margin:0 auto; padding:24px var(--gutter); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" /><path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" /><path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <span class="bname">Alerta<b>Nodo</b></span>
+    </a>
+    <div class="nav-links"><a href="/blog/">Blog</a><a href="/">Inicio</a></div>
+  </div>
+</nav>
+
+<article class="wrap">
+  <div class="crumb"><a href="/">Inicio</a> › <a href="/blog/">Blog</a> › Buenas prácticas</div>
+  <div class="tag-line">Buenas prácticas</div>
+  <h1>Qué delatan tus subdominios y certificados públicos olvidados (sin tocar ningún servidor)</h1>
+  <div class="meta"><time datetime="2026-12-28">Publicado el 28 de diciembre de 2026</time> · por Carlos Gil, AlertaNodo · 4 min de lectura</div>
+
+  <p class="lead">En dos artículos anteriores hablamos de la importancia de controlar <a href="brecha-proveedor-externo.html">qué terceros cuelgan de tu dominio</a> y de no descuidar <a href="entornos-prueba-wordpress-exposicion.html">los entornos de pruebas en WordPress</a>. Aquí tienes el cómo: una forma práctica de empezar ese inventario de subdominios usando solo información pública, sin tocar ningún servidor.</p>
+
+  <p>Cuando una empresa o un MSP piensa en su presencia en internet, suele tener en mente la web principal, el correo y poco más. Sin embargo, cada vez que alguien monta una prueba, cambia de proveedor, abre un portal temporal o renueva un certificado HTTPS, deja un rastro público que cualquiera puede consultar sin enviar ni un solo paquete a tus servidores.</p>
+  <p>Dos fuentes completamente públicas y legítimas ayudan a hacerse una buena foto inicial de los nombres que una organización ha ido dejando a la vista con los años: los registros de Certificate Transparency (transparencia de certificados) y el propio DNS público.</p>
+
+  <h2>Qué son los registros de Certificate Transparency y qué muestran (y qué no)</h2>
+  <p>Cada vez que una autoridad de certificación emite un certificado SSL/TLS público para un dominio o subdominio, ese certificado queda anotado en bitácoras públicas llamadas Certificate Transparency logs. Ese mecanismo existe para detectar certificados emitidos por error o sin permiso, pero tiene un efecto secundario muy conocido en seguridad: hace público el nombre exacto de cualquier subdominio que tenga su propio certificado HTTPS.</p>
+  <p>Aunque un subdominio no esté enlazado en tu web ni aparezca en Google, si se emitió un certificado para <code>pruebas.tuempresa.es</code>, <code>vpn-antigua.tuempresa.es</code> o <code>panel-erp.tuempresa.es</code>, ese nombre figura en registros públicos accesibles desde cualquier navegador. Además, esos nombres <strong>no se pueden borrar</strong> de los registros: las bitácoras están diseñadas para añadir entradas, no para borrarlas. La solución no es intentar esconder el nombre, sino apagar o proteger lo que hay detrás.</p>
+  <p>Dos matices importantes: un certificado comodín (<code>*.tuempresa.es</code>) no revela cada nombre individual, y un subdominio que nunca haya tenido un certificado público tampoco aparecerá. <strong>Por eso esta lista es un punto de partida, no un inventario completo: compárala con tu zona DNS.</strong> Y recuerda que el registro solo enseña nombres, no qué está abierto: saber si algo responde o está sin actualizar exige una comprobación aparte, hecha por el responsable del dominio.</p>
+
+  <h2>Qué puede aparecer al revisar un dominio de esta forma</h2>
+  <p>En empresas medianas y en clientes gestionados por MSPs pueden aparecer cosas como estas:</p>
+  <ul class="pts">
+    <li><strong>Entornos de pruebas o migraciones que nunca se apagaron:</strong> subdominios con nombres como <code>dev</code>, <code>test</code>, <code>staging</code>, <code>old</code> o <code>beta</code> que se montaron para un cambio de web o de tienda y quedaron expuestos.</li>
+    <li><strong>Paneles de administración o acceso remoto con nombre evidente:</strong> accesos a cortafuegos, VPN, correo web, impresión o herramientas internas que conviene sacar de internet.</li>
+    <li><strong>Subdominios apuntando a servicios de terceros ya dados de baja:</strong> registros DNS (como CNAME) que siguen apuntando a una plataforma externa que la empresa dejó de usar hace meses. En algunos proveedores eso abre la puerta a que un tercero reclame ese recurso (<em>subdomain takeover</em>).</li>
+    <li><strong>Servicios que siguen en línea con un certificado caducado:</strong> ojo, ver certificados antiguos en el registro es normal (se renuevan cada pocos meses y queda el historial completo). La señal es que el servicio siga respondiendo hoy con uno caducado.</li>
+  </ul>
+
+  <h2>Cómo empezar la revisión hoy mismo</h2>
+  <ol class="checks">
+    <li><strong>Consultar tus certificados emitidos:</strong> busca tu dominio principal en un visor público de Certificate Transparency (como <a href="https://crt.sh/" target="_blank" rel="noopener">crt.sh</a>) y exporta la lista de subdominios únicos que han tenido certificado.</li>
+    <li><strong>Cruzar esa lista con tu zona DNS actual:</strong> separa qué subdominios siguen resolviendo a una IP o a un servicio externo y cuáles ya no existen, y añade los que estén en DNS aunque no salieran en el registro de certificados.</li>
+    <li><strong>Asignar un responsable a cada subdominio activo:</strong> si nadie en la empresa o en el equipo de TI sabe para qué sirve un subdominio que sigue respondiendo, es el primero que conviene revisar o apagar.</li>
+    <li><strong>Limpiar registros DNS huérfanos con cuidado:</strong> borra cualquier registro A o CNAME que apunte a servidores apagados o servicios cancelados. <strong>Antes de borrar, confirma con el responsable que no se usa y guarda una copia de la zona</strong> (un borrado a ciegas puede tumbar el correo o una web).</li>
+  </ol>
+
+  <p>Saber exactamente qué cuelga de tu dominio es el primer paso antes de parchear, contratar una auditoría o defenderte de barridos automáticos. Lo que no está en tu inventario casi nunca entra en tus ventanas de mantenimiento.</p>
+
+  <div class="cta">
+    <h3>¿Quieres ver qué expone tu organización (o tus clientes)?</h3>
+    <p>Hacemos una primera revisión pasiva de un dominio que autorices por escrito y te enseñamos el informe. Sin instalar nada y sin tocar tus sistemas.</p>
+    <a class="btn" href="mailto:carlos@alertanodo.com?subject=Revisi%C3%B3n%20pasiva%20AlertaNodo">Solicita una revisión →</a>
+  </div>
+
+  <div class="srcs">
+    <strong>Fuentes:</strong> <a href="https://crt.sh/" target="_blank" rel="noopener">crt.sh</a> y <a href="https://certificate.transparency.dev/" target="_blank" rel="noopener">Certificate Transparency</a>.
+    <div class="disc">Exposición potencial ≠ vulnerabilidad confirmada. Este artículo es informativo y no sustituye una auditoría profesional.</div>
+  </div>
+</article>
+
+<footer>
+  <div class="foot-in">
+    <span style="font-weight:600;color:var(--white)">AlertaNodo</span>
+    <span>Visibilidad pasiva de exposición externa · carlos@alertanodo.com</span>
+  </div>
+</footer>
+</body>
+</html>
