@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proxmox VE: dos avisos en dos días por fallos que dan acceso al servidor anfitrión (y por qué su panel no debe estar en internet) | AlertaNodo</title>
+<meta name="description" content="Resumen práctico de los avisos PSA-2026-00144-1 y PSA-2026-00148-1 en Proxmox VE: versiones corregidas, reinicio de máquinas virtuales, situación de VE 8 y puertos 8006 y 3128.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Proxmox VE: dos avisos en dos días por fallos que dan acceso al servidor anfitrión (y por qué su panel no debe estar en internet)">
+<meta property="og:description" content="Resumen práctico de los avisos PSA-2026-00144-1 y PSA-2026-00148-1 en Proxmox VE: versiones corregidas, reinicio de máquinas virtuales, situación de VE 8 y puertos 8006 y 3128.">
+<meta property="og:url" content="https://alertanodo.com/blog/proxmox-ve-consolas-qemu-exposicion.html">
+<link rel="canonical" href="https://alertanodo.com/blog/proxmox-ve-consolas-qemu-exposicion.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --navy0:#0a1322; --navy1:#0d1a30; --panel:#111f38;
+    --cyan:#01bbe8; --cyan2:#0a9fd0; --orange:#f57b0e;
+    --white:#eef3fc; --muted:#9db0ce; --line:rgba(1,187,232,0.16);
+    color-scheme: dark;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Inter',system-ui,Arial,sans-serif; background:var(--navy0); color:var(--white); line-height:1.65; }
+  .wrap{ max-width:760px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1,h2,h3,.name{ font-family:'Space Grotesk',system-ui,Arial,sans-serif; }
+  a{ color:var(--cyan); }
+
+  nav{ border-bottom:1px solid var(--line); background:rgba(10,19,34,0.9); }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:14px var(--gutter); display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
+  .logo-icon{ height:34px; width:auto; }
+  .bname{ font-size:20px; font-weight:700; letter-spacing:-0.4px; }
+  .bname b{ color:var(--cyan); font-weight:700; }
+  .nav-links a{ color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; margin-left:18px; }
+  .nav-links a:hover{ color:var(--white); }
+
+  article{ padding-block:44px 20px; }
+  .crumb{ font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .crumb a{ color:var(--muted); text-decoration:none; }
+  .tag-line{ font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); }
+  h1{ font-size:clamp(27px,4.2vw,38px); font-weight:700; line-height:1.15; letter-spacing:-0.8px; margin:12px 0 14px; text-wrap:balance; }
+  .meta{ font-size:14px; color:var(--muted); margin-bottom:26px; }
+
+  article p{ font-size:17px; margin-bottom:18px; color:#dbe4f3; }
+  article h2{ font-size:23px; font-weight:700; margin:34px 0 14px; letter-spacing:-0.3px; }
+  article strong{ color:var(--white); }
+  .lead{ font-size:18.5px !important; color:#e7edf7 !important; }
+
+  .box{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:22px 0; }
+  .box.si{ border-left:4px solid var(--cyan); }
+  .box .h{ font-weight:700; color:#fff; margin-bottom:6px; font-size:16px; }
+  .box p{ font-size:15.5px; margin-bottom:0; color:#cdd9ec; }
+
+  ol.checks{ margin:14px 0 18px 2px; padding:0; list-style:none; counter-reset:c; }
+  ul.pts{ margin:14px 0 18px 2px; padding:0; list-style:none; }
+  ul.pts li{ position:relative; padding-left:24px; margin-bottom:11px; font-size:16.5px; color:#dbe4f3; }
+  ul.pts li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:50%; background:var(--orange); }
+  article code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; color:#7fd8f2; background:rgba(1,187,232,0.08); padding:1px 5px; border-radius:5px; }
+  ol.checks li{ position:relative; padding-left:42px; margin-bottom:14px; font-size:16.5px; color:#dbe4f3; }
+  ol.checks li::before{ counter-increment:c; content:counter(c); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--cyan2),var(--cyan)); color:#04121f; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+  .cta{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px; text-align:center; margin:36px 0 10px; }
+  .cta h3{ font-size:22px; font-weight:700; }
+  .cta p{ color:var(--muted); font-size:15px; margin:10px 0 18px; }
+  .btn{ display:inline-block; text-decoration:none; font-weight:600; font-size:16px; padding:13px 24px; border-radius:11px; background:var(--cyan); color:var(--navy0); }
+  .srcs{ font-size:13px; color:var(--muted); border-top:1px solid var(--line); margin-top:30px; padding-top:18px; }
+  .srcs a{ color:var(--cyan2); }
+  .disc{ font-size:12.5px; color:#6f819e; margin-top:16px; font-style:italic; }
+
+  footer{ border-top:1px solid var(--line); margin-top:30px; }
+  .foot-in{ max-width:1080px; margin:0 auto; padding:24px var(--gutter); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" /><path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" /><path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <span class="bname">Alerta<b>Nodo</b></span>
+    </a>
+    <div class="nav-links"><a href="/blog/">Blog</a><a href="/">Inicio</a></div>
+  </div>
+</nav>
+
+<article class="wrap">
+  <div class="crumb"><a href="/">Inicio</a> › <a href="/blog/">Blog</a> › Radar de seguridad</div>
+  <div class="tag-line">Radar de seguridad</div>
+  <h1>Proxmox VE: dos avisos en dos días por fallos que dan acceso al servidor anfitrión (y por qué su panel no debe estar en internet)</h1>
+  <div class="meta"><time datetime="2026-12-29">Publicado el 29 de diciembre de 2026</time> · por Carlos Gil, AlertaNodo · 4 min de lectura</div>
+
+  <p class="lead">Entre el 22 y el 23 de diciembre, Proxmox publicó dos avisos de seguridad para Proxmox VE que afectan a sus consolas virtuales y a QEMU. Si gestionas servidores virtualizados propios o de clientes, conviene actualizar esta semana, reiniciar las máquinas virtuales desde el nodo y comprobar que los puertos de gestión no estén abiertos a internet.</p>
+
+  <h2>Qué ha pasado: dos caminos distintos hasta root en el host</h2>
+  <p>El 22 de diciembre, el aviso <code>PSA-2026-00144-1</code> corrigió cinco fallos en <code>spiceterm</code> y <code>vncterm</code> (<code>CVE-2026-157310</code>, <code>CVE-2026-157311</code>, <code>CVE-2026-157312</code>, <code>CVE-2026-157313</code> y <code>CVE-2026-157866</code>), los componentes que ofrecen las consolas virtuales por SPICE y VNC. Los dos más graves (<code>CVE-2026-157312</code>, CVSS 9.9, y <code>CVE-2026-157866</code>, CVSS 9.8) permiten que un usuario autenticado con permiso de consola (por ejemplo, sobre un contenedor) ejecute código como <code>root</code> en el servidor anfitrión. Las consolas basadas en <code>xterm.js</code> no están afectadas, pero cambiar solo el visor por defecto no cierra la puerta porque se puede pedir una consola noVNC por la API.</p>
+  <p>Un día después, el 23 de diciembre, el aviso <code>PSA-2026-00148-1</code> cubrió <code>CVE-2026-137688</code> (CVSS 8.2), un fallo de uso tras liberación (<code>CWE-416</code>) en <code>vhost-net</code> de QEMU que puede permitir a un atacante que ya sea <code>root</code> dentro de una máquina virtual escapar del aislamiento y ejecutar código en el host.</p>
+  <p>A 27 de diciembre, ninguno figuraba en el catálogo KEV de CISA, aunque eso no descarta que se estén usando.</p>
+
+  <h2>El matiz clave para pymes y MSPs</h2>
+  <p>Ninguno de los fallos de consola es explotable sin autenticación: hace falta una cuenta con acceso a consola (o ser <code>root</code> dentro de una máquina virtual en el caso de QEMU). Sin embargo, el riesgo sube mucho en tres escenarios habituales en pymes y MSPs:</p>
+  <ul class="pts">
+    <li><strong>Entornos compartidos o de alojamiento:</strong> servidores donde varios usuarios o clientes acceden a consolas de contenedores o máquinas virtuales.</li>
+    <li><strong>Paneles de gestión expuestos a internet:</strong> nodos de Proxmox cuyo panel web (puerto <code>8006</code>) o proxy SPICE (puerto <code>3128</code>) responden públicamente. Según el investigador, <code>CVE-2026-157312</code> necesita los puertos <code>8006</code> y <code>3128</code>, pero a <code>CVE-2026-157866</code> le basta el <code>8006</code>, así que <strong>cerrar solo el 3128 no es suficiente</strong>. Una credencial filtrada o reutilizada pasa de comprometer un contenedor a comprometer todo el hipervisor.</li>
+    <li><strong>Servidores que siguen en Proxmox VE 8:</strong> su soporte oficial terminó en agosto de 2026 y, a 27 de diciembre, no figuraban los paquetes corregidos en su repositorio público <code>no-subscription</code>.</li>
+  </ul>
+
+  <h2>Qué comprobar y aplicar hoy</h2>
+  <ol class="checks">
+    <li><strong>Comprobar qué versión de Proxmox VE corre en cada nodo:</strong> si aún tienes nodos en VE 8, planifica la migración a VE 9.</li>
+    <li><strong>Actualizar los paquetes en Proxmox VE 9:</strong> instala <code>spiceterm &gt;= 3.4.3</code> y <code>vncterm &gt;= 1.9.3</code>. Para QEMU (<code>pve-qemu-kvm</code>), actualiza a <code>11.1.3-7</code> o posterior; el mínimo que indica Proxmox es <code>11.1.3-5</code>.</li>
+    <li><strong>Aplicar de verdad el parche:</strong> cierra las sesiones de consola que estuvieran abiertas y, para QEMU, apaga y arranca cada máquina virtual desde el nodo actualizado (o mígrala en vivo). Reiniciar desde dentro del sistema invitado mantiene el proceso antiguo.</li>
+    <li><strong>Sacar la gestión de internet y revisar permisos:</strong> comprueba desde fuera si los puertos <code>8006</code> o <code>3128</code> responden públicamente, restringe el acceso a VPN o red interna y limita el permiso <code>VM.Console</code> a cuentas de confianza.</li>
+  </ol>
+
+  <div class="cta">
+    <h3>¿Quieres ver qué expone tu organización (o tus clientes)?</h3>
+    <p>Hacemos una primera revisión pasiva de un dominio que autorices por escrito y te enseñamos el informe. Sin instalar nada y sin tocar tus sistemas.</p>
+    <a class="btn" href="mailto:carlos@alertanodo.com?subject=Revisi%C3%B3n%20pasiva%20AlertaNodo">Solicita una revisión →</a>
+  </div>
+
+  <div class="srcs">
+    <strong>Fuentes:</strong> <a href="https://forum.proxmox.com/posts/878896/" target="_blank" rel="noopener">Foro oficial de avisos de seguridad de Proxmox (PSA-2026-00144-1 y PSA-2026-00148-1)</a>, <a href="https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/" target="_blank" rel="noopener">aviso técnico del investigador John JEAN</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-137688" target="_blank" rel="noopener">registro CVE-2026-137688 (Red Hat CNA)</a> y <a href="https://www.elith.ai/en/knowledge/proxmox-ve-console-qemu-vulnerability-host-root-code-execution" target="_blank" rel="noopener">resumen técnico de Elith (27 dic 2026)</a>.
+    <div class="disc">Exposición potencial ≠ vulnerabilidad confirmada. Este artículo es informativo y no sustituye una auditoría profesional.</div>
+  </div>
+</article>
+
+<footer>
+  <div class="foot-in">
+    <span style="font-weight:600;color:var(--white)">AlertaNodo</span>
+    <span>Visibilidad pasiva de exposición externa · carlos@alertanodo.com</span>
+  </div>
+</footer>
+</body>
+</html>
