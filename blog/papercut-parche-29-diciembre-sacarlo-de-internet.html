@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PaperCut: el parche llega el 29. Lo que puedes hacer hoy es sacarlo de internet | AlertaNodo</title>
-<meta name="description" content="PaperCut ha publicado un aviso anticipado: el parche de seguridad para PaperCut NG y MF llega el martes 29 de diciembre. Mientras se publica, el fabricante recomienda sacar de internet cualquier servidor accesible desde el exterior.">
+<title>PaperCut: ya está el parche. Actualiza cuanto antes y mantenlo fuera de internet | AlertaNodo</title>
+<meta name="description" content="PaperCut NG y MF 26.0.8 y 25.0.15 ya están disponibles. Qué versión instalar, las siete vulnerabilidades corregidas y las señales de intrusión que conviene revisar aunque ya hayas actualizado.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="PaperCut: el parche llega el 29. Lo que puedes hacer hoy es sacarlo de internet">
-<meta property="og:description" content="PaperCut ha publicado un aviso anticipado: el parche de seguridad para PaperCut NG y MF llega el martes 29 de diciembre. Mientras se publica, el fabricante recomienda sacar de internet cualquier servidor accesible desde el exterior.">
+<meta property="og:title" content="PaperCut: ya está el parche. Actualiza cuanto antes y mantenlo fuera de internet">
+<meta property="og:description" content="PaperCut NG y MF 26.0.8 y 25.0.15 ya están disponibles. Qué versión instalar, las siete vulnerabilidades corregidas y las señales de intrusión que conviene revisar aunque ya hayas actualizado.">
 <meta property="og:url" content="https://alertanodo.com/blog/papercut-parche-29-diciembre-sacarlo-de-internet.html">
 <link rel="canonical" href="https://alertanodo.com/blog/papercut-parche-29-diciembre-sacarlo-de-internet.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,53 +96,63 @@
 <article class="wrap">
   <div class="crumb"><a href="/">Inicio</a> › <a href="/blog/">Blog</a> › Radar de seguridad</div>
   <div class="tag-line">Radar de seguridad</div>
-  <h1>PaperCut: el parche llega el 29. Lo que puedes hacer hoy es sacarlo de internet</h1>
-  <div class="meta"><time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time> · por Carlos Gil, AlertaNodo · 4 min de lectura</div>
+  <h1>PaperCut: ya está el parche. Actualiza cuanto antes y mantenlo fuera de internet</h1>
+  <div class="meta"><time datetime="2026-12-26">Publicado el 26 de diciembre de 2026</time> · Actualizado el 29 de diciembre · por Carlos Gil, AlertaNodo · 5 min de lectura</div>
 
-  <p class="lead">PaperCut ha publicado un <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">aviso anticipado</a>: el próximo parche de seguridad para PaperCut NG y PaperCut MF llegará el lunes 28 de diciembre a las 23:00 UTC —las 00:00 de la madrugada del martes 29 de diciembre en España—. Mientras se publica la actualización, el fabricante recomienda sacar de internet cualquier servidor que sea accesible desde el exterior.</p>
+  <p class="lead">Ya están disponibles PaperCut NG y MF 26.0.8 y 25.0.15. Según el <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">boletín de seguridad de PaperCut del 29 de diciembre</a>, hay que instalar la actualización lo antes posible y mantener bloqueado el acceso desde internet mientras se actualiza.</p>
 
   <h2>Qué está pasando</h2>
-  <p>Según el aviso oficial del 24 de diciembre, PaperCut ha recibido informes confidenciales de grupos de inteligencia de seguridad y del laboratorio de investigación de seguridad de Anthropic sobre ataques complejos en varios pasos generados con IA contra PaperCut NG y MF. El fabricante confirma que tiene constancia de explotación dirigida (<em>targeted exploitation</em>) contra servidores accesibles desde internet.</p>
-  <p>PaperCut aún no ha publicado los identificadores CVE ni el detalle técnico de la cadena de vulnerabilidades —lo hará junto con el boletín al publicar la actualización—.</p>
-  <p>PaperCut avisa antes del parche porque, según explica, el sector está viendo que bots automatizados aplican ingeniería inversa a las correcciones en un plazo de 24 a 48 horas. También cree probable que el ataque se haya hecho coincidir con estas fechas, cuando hay menos personal.</p>
+  <p>PaperCut ha recibido avisos de un número reducido de ataques dirigidos contra servidores accesibles desde internet. El fabricante ha confirmado que combinar varias vulnerabilidades puede permitir a un atacante ejecutar código de forma remota en el servidor de aplicaciones. En los ataques se encadenaron hasta cuatro vulnerabilidades en varios pasos.</p>
+  <p>Algunos de los fallos del boletín se encontraron durante la investigación y en pruebas de seguridad adicionales. PaperCut no ha establecido que todos los fallos enumerados se hayan utilizado en un ataque.</p>
 
-  <h2>Qué productos y versiones están afectados</h2>
+  <h2>Qué versión instalar</h2>
+  <p>Los fallos afectan a PaperCut NG y MF en Windows, Linux y macOS. Si gestionas varios servidores, empieza por los que están o estuvieron accesibles desde internet.</p>
   <ul class="pts">
-    <li><strong>Afectados:</strong> PaperCut NG y PaperCut MF. No usar alguna función concreta del servidor no protege.</li>
-    <li><strong>No afectados:</strong> PaperCut Hive, PaperCut Pocket, Mobility Print y Print Deploy.</li>
-    <li><strong>Versiones corregidas que saldrán el 29:</strong> 26.0.8 y 25.0.15.</li>
-    <li><strong>Versiones recientes también afectadas:</strong> quienes actualizaron a 26.0.7 o 25.0.14 tras el boletín del 10 de diciembre tendrán que volver a actualizar.</li>
-    <li><strong>Rama 24 y anteriores:</strong> PaperCut indica que no es técnicamente viable portar estas correcciones a la versión 24 o anteriores; recomienda subir a la rama 26 cuanto antes y aplicar la 26.0.8 en cuanto esté disponible.</li>
+    <li><strong>Rama 26:</strong> instala la 26.0.8, aunque ya hubieras actualizado a la 26.0.7 tras el boletín del 10 de diciembre.</li>
+    <li><strong>Rama 25:</strong> instala la 25.0.15 si continúas en esta rama, también si tienes la 25.0.14, o pasa a la 26.0.8.</li>
+    <li><strong>Rama 24 y anteriores:</strong> no hay corrección para estos fallos. Hay que pasar a la 26.0.8 después de revisar los requisitos de actualización.</li>
+    <li><strong>Linux y macOS:</strong> PaperCut recomienda instalar la 26.0.8 o posterior. La 25.0.15 corrige los fallos de este boletín, pero no incluye las correcciones del proveedor de impresión (Print Provider) para Linux y macOS del boletín del 10 de diciembre.</li>
+    <li><strong>Servidores internos:</strong> tienen menos riesgo, pero PaperCut también recomienda actualizarlos cuanto antes. No usar alguna función concreta tampoco evita la necesidad de actualizar.</li>
+    <li><strong>No afectados por estos fallos:</strong> PaperCut Hive, PaperCut Pocket, Mobility Print y Print Deploy.</li>
   </ul>
 
-  <h2>Qué hacer hoy, antes de que salga el parche</h2>
+  <h2>Vulnerabilidades del boletín</h2>
+  <p>Estas son las siete vulnerabilidades y las puntuaciones de gravedad CVSS 4.0 que publica PaperCut:</p>
+  <ul class="pts">
+    <li><strong>CVE-2026-160619</strong> (9,2, crítica), PaperCut MF. En determinadas circunstancias, una integración procesa datos no fiables. Un atacante sin autenticar, con acceso a la red y capaz de escribir un archivo preparado en una ubicación sensible, podría ejecutar código con los permisos del servidor de aplicaciones.</li>
+    <li><strong>CVE-2026-160620</strong> (9,2, crítica), PaperCut NG y MF. Por un error al tratar nombres de usuario, un atacante podría registrar un usuario cuyo nombre se interprete como el de un administrador.</li>
+    <li><strong>CVE-2026-160621</strong> (7,5, alta), PaperCut MF. Las instalaciones actualizadas desde versiones anteriores a la 22.1.1 pueden conservar una configuración antigua que permite ejecutar scripts de conversión de números de tarjeta no aprobados expresamente. Quien pueda aportar y activar uno de estos scripts desde una ubicación permitida podría ejecutar código con los permisos del servidor.</li>
+    <li><strong>CVE-2026-160616</strong> (7,1, alta), PaperCut NG y MF. Un usuario autenticado sin privilegios, con acceso a una API externa, podría modificar ajustes restringidos y eliminar controles de seguridad.</li>
+    <li><strong>CVE-2026-160617</strong> (7,1, alta), PaperCut MF. Un usuario autenticado con acceso a una API externa desde una dirección permitida podría obtener datos sensibles de configuración.</li>
+    <li><strong>CVE-2026-150054</strong> (6,3, media), PaperCut NG y MF. Un atacante remoto sin autenticar podría obtener una credencial de acceso temporal si la interfaz de las estaciones de liberación de impresiones es accesible por red. Con ella podría ver, redirigir o cancelar trabajos de impresión en espera y registrar una cuenta interna no autorizada si está activada la gestión de usuarios internos.</li>
+    <li><strong>CVE-2026-160618</strong> (5,9, media), PaperCut MF. En servidores con escaneo a carpeta, un atacante con privilegios y acceso a la API podría escribir archivos en cualquier carpeta en la que pueda escribir el servidor de aplicaciones.</li>
+  </ul>
+
+  <h2>Cómo actualizar</h2>
   <ol class="checks">
-    <li><strong>Comprobar si el servidor es accesible desde internet.</strong> Revisar reglas de cortafuegos, redirecciones de puertos, proxies inversos, balanceadores de carga y servicios publicados. Incluso si se cree que es interno, conviene confirmarlo para descartar puertos abiertos por error.</li>
-    <li><strong>Bloquear todo el acceso entrante desde internet.</strong> Cortar temporalmente las conexiones entrantes hacia el servidor de PaperCut en el cortafuegos, también cuando pase por un proxy inverso. PaperCut recomienda cortar ese acceso incluso si el servidor da servicio a una pasarela de pago, reconociendo que puede suponer una molestia temporal. Un proxy inverso por sí solo no protege, y ocultar la dirección o cambiar el puerto tampoco sirve.</li>
-    <li><strong>Usar VPN para administración o acceso remoto.</strong> Si hace falta operar el servidor a distancia, hacerlo únicamente a través de VPN. Si el servidor está en red interna compartida con invitados, estudiantes o dispositivos no gestionados, restringir quién puede llegar a él.</li>
-    <li><strong>Reservar ventana de mantenimiento.</strong> Planificar la actualización a 26.0.8 o 25.0.15 nada más publicarse el martes 29.</li>
+    <li><strong>Preparar la actualización.</strong> Revisa la <a href="https://www.papercut.com/help/manuals/ng-mf/common/upgrade/" target="_blank" rel="noopener">guía de actualización de PaperCut</a> y comprueba que tienes una copia de seguridad actual. Si sospechas que el servidor ha sido comprometido, sigue el procedimiento de respuesta a incidentes antes de hacer cambios en él.</li>
+    <li><strong>Revisar los cambios de esta versión.</strong> La <a href="https://www.papercut.com/kb/Main/26-0-8-upgrade-checklist/" target="_blank" rel="noopener">lista de comprobación de PaperCut para esta actualización</a> explica qué funciones cambian. Las estaciones de liberación de impresiones que están en otros ordenadores dejarán de conectarse si no se completaron los pasos de seguridad de esas estaciones del boletín del 10 de diciembre. Si usas scripts personalizados de conversión de números de tarjeta que no estén en la lista de aprobados, tendrás que aprobarlos para que sigan funcionando. Los conversores basados en una clase Java personalizada (<code>class:</code>) dejan de funcionar y no se pueden aprobar. Si usas uno, consulta a PaperCut o a tu proveedor antes de actualizar.</li>
+    <li><strong>Instalar en todos los servidores.</strong> Actualiza a la vez el servidor de aplicaciones y todos los servidores de sede (<em>Site Servers</em>), y también los servidores de impresión secundarios. Usa la misma rama en toda la instalación. Después, confirma la versión nueva en la página de información del producto (<em>About</em>).</li>
+    <li><strong>Revisar el servidor antes de volver a abrirlo.</strong> PaperCut recomienda que el servidor no esté accesible desde internet. Si necesitas volver a abrirlo, asegúrate antes de haber actualizado, confirmado la versión y buscado señales de intrusión, y revisa las recomendaciones del fabricante para proteger el servidor.</li>
   </ol>
 
-  <h2>Qué revisar ya en tu servidor (indicadores de compromiso)</h2>
+  <h2>Si no puedes actualizar ahora</h2>
+  <p>Comprueba si el servidor es accesible desde internet revisando el cortafuegos, las redirecciones de puertos, los proxies inversos, los balanceadores de carga y los servicios publicados. Mantén bloqueado todo el acceso entrante desde internet, también el que pasa por un proxy inverso. Limita el acceso interno a usuarios y dispositivos de confianza. Para administrar el servidor a distancia, PaperCut recomienda usar una VPN.</p>
+
+  <h2>Qué revisar en tu servidor (indicadores de compromiso)</h2>
+  <p>PaperCut pide revisar todas las instalaciones, incluso las que ya estén actualizadas. Instalar la actualización no elimina una intrusión existente.</p>
   <ul class="pts">
-    <li>Cuentas de administrador o de usuario desconocidas en PaperCut.</li>
-    <li>Registros de la aplicación que muestren cuentas creadas y borradas después, o cambios inesperados en permisos de administrador.</li>
-    <li>Acciones de escaneo, <em>Site Servers</em> o cambios de configuración que tu equipo no haya hecho.</li>
-    <li>Archivos de plugin desconocidos en <code>[directorio de instalación]/server/lib-ext/</code>.</li>
-    <li>Un archivo <code>server.log</code> ausente, recortado o editado.</li>
-    <li>Reinicios del servicio sin explicación.</li>
-    <li>Conexiones salientes desde el servidor de aplicaciones hacia direcciones desconocidas.</li>
-    <li>Alertas de la protección de equipos (EDR/antivirus) o de monitorización de red (WAF, SIEM, IDS/IPS) relacionadas con el servidor de aplicaciones de PaperCut.</li>
+    <li>Cuentas desconocidas, nombres que imitan el de un administrador, cuentas creadas y borradas poco después o cambios inesperados en permisos de administrador.</li>
+    <li>Acciones de escaneo, <em>Site Servers</em> o ajustes que tu equipo no haya añadido o cambiado.</li>
+    <li>Plugins inesperados en <code>[directorio de instalación]/server/lib-ext/</code>, o un archivo <code>server.log</code> ausente, recortado o alterado.</li>
+    <li>Reinicios del servicio sin explicación o alertas de seguridad relacionadas con el servidor de aplicaciones.</li>
+    <li>Conexiones salientes desde el servidor de aplicaciones hacia direcciones desconocidas, incluida la <code>89.124.117[.]240</code>. Si ves conexiones a esa dirección, trátalo como posible intrusión y cambia las credenciales.</li>
+    <li>Estos mensajes en los registros: <code>created a new scan action: "Scan to Archive"</code>, <code>server "pcsite" (pcsite.local)</code> y <code>New internal user account created via card self-registration</code>.</li>
   </ul>
 
   <h2>Si se sospecha compromiso</h2>
   <p>PaperCut recomienda asegurar las copias de seguridad actuales, borrar y reconstruir por completo el servidor de aplicaciones desde cero y restaurar una copia limpia anterior a la actividad sospechosa.</p>
   <p>Además, conviene activar los procedimientos internos de respuesta a incidentes de tu organización.</p>
-
-  <div class="box si">
-    <div class="h">Nota de actualización</div>
-    <p>Actualizaremos este artículo el martes 29 de diciembre cuando PaperCut publique los parches 26.0.8 y 25.0.15 junto con el boletín técnico y los CVE oficiales.</p>
-  </div>
 
   <div class="cta">
     <h3>¿Quieres ver qué expone tu organización (o tus clientes)?</h3>
@@ -151,7 +161,7 @@
   </div>
 
   <div class="srcs">
-    <strong>Fuente principal:</strong> <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">PaperCut — Advance notice: PaperCut NG/MF security update scheduled for Tuesday, 29 December 2026</a> (24 de diciembre de 2026).
+    <strong>Fuentes:</strong> <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">PaperCut NG/MF Security Bulletin (29 Dec 2026)</a> y <a href="https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/" target="_blank" rel="noopener">aviso anticipado de PaperCut</a> (24 de diciembre de 2026).
     <div class="disc">Exposición potencial ≠ vulnerabilidad confirmada. Este artículo es informativo y no sustituye una auditoría profesional.</div>
   </div>
 </article>
