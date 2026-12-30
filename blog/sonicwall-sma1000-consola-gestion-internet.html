@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SonicWall SMA1000: fallo ya explotado en la consola de gestión. Qué actualizar y qué revisar | AlertaNodo</title>
+<meta name="description" content="El 28 de diciembre, CISA añadió al catálogo KEV el fallo de autenticación de la API de gestión de los SMA1000, con plazo federal hasta el 31. Qué versión instalar, qué restringir mientras tanto y qué señales de intrusión revisar, aunque ya hayas actualizado.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23041637%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%23F57B0E%22%2F%3E%3Cpath%20fill%3D%22%2301BBE8%22%20d%3D%22M27%2025L12%2050h6l3-6h11l-3-5h-6l4-7%2010%2018h6z%22%2F%3E%3Cpath%20fill%3D%22%23FEFEFF%22%20d%3D%22M30%2024h6l13%2018V25h5v25h-5L38%2035v3z%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="SonicWall SMA1000: fallo ya explotado en la consola de gestión. Qué actualizar y qué revisar">
+<meta property="og:description" content="El 28 de diciembre, CISA añadió al catálogo KEV el fallo de autenticación de la API de gestión de los SMA1000, con plazo federal hasta el 31. Qué versión instalar, qué restringir mientras tanto y qué señales de intrusión revisar, aunque ya hayas actualizado.">
+<meta property="og:url" content="https://alertanodo.com/blog/sonicwall-sma1000-consola-gestion-internet.html">
+<link rel="canonical" href="https://alertanodo.com/blog/sonicwall-sma1000-consola-gestion-internet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --navy0:#0a1322; --navy1:#0d1a30; --panel:#111f38;
+    --cyan:#01bbe8; --cyan2:#0a9fd0; --orange:#f57b0e;
+    --white:#eef3fc; --muted:#9db0ce; --line:rgba(1,187,232,0.16);
+    color-scheme: dark;
+    --gutter: max(20px, env(safe-area-inset-left, 0px));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Inter',system-ui,Arial,sans-serif; background:var(--navy0); color:var(--white); line-height:1.65; }
+  .wrap{ max-width:760px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1,h2,h3,.name{ font-family:'Space Grotesk',system-ui,Arial,sans-serif; }
+  a{ color:var(--cyan); }
+
+  nav{ border-bottom:1px solid var(--line); background:rgba(10,19,34,0.9); }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:14px var(--gutter); display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); }
+  .logo-icon{ height:34px; width:auto; }
+  .bname{ font-size:20px; font-weight:700; letter-spacing:-0.4px; }
+  .bname b{ color:var(--cyan); font-weight:700; }
+  .nav-links a{ color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; margin-left:18px; }
+  .nav-links a:hover{ color:var(--white); }
+
+  article{ padding-block:44px 20px; }
+  .crumb{ font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .crumb a{ color:var(--muted); text-decoration:none; }
+  .tag-line{ font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); }
+  h1{ font-size:clamp(27px,4.2vw,38px); font-weight:700; line-height:1.15; letter-spacing:-0.8px; margin:12px 0 14px; text-wrap:balance; }
+  .meta{ font-size:14px; color:var(--muted); margin-bottom:26px; }
+
+  article p{ font-size:17px; margin-bottom:18px; color:#dbe4f3; }
+  article h2{ font-size:23px; font-weight:700; margin:34px 0 14px; letter-spacing:-0.3px; }
+  article strong{ color:var(--white); }
+  .lead{ font-size:18.5px !important; color:#e7edf7 !important; }
+
+  .box{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:22px 0; }
+  .box.si{ border-left:4px solid var(--cyan); }
+  .box .h{ font-weight:700; color:#fff; margin-bottom:6px; font-size:16px; }
+  .box p{ font-size:15.5px; margin-bottom:0; color:#cdd9ec; }
+
+  ol.checks{ margin:14px 0 18px 2px; padding:0; list-style:none; counter-reset:c; }
+  ul.pts{ margin:14px 0 18px 2px; padding:0; list-style:none; }
+  ul.pts li{ position:relative; padding-left:24px; margin-bottom:11px; font-size:16.5px; color:#dbe4f3; }
+  ul.pts li::before{ content:""; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:50%; background:var(--orange); }
+  article code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; color:#7fd8f2; background:rgba(1,187,232,0.08); padding:1px 5px; border-radius:5px; }
+  ol.checks > li{ position:relative; padding-left:42px; margin-bottom:14px; font-size:16.5px; color:#dbe4f3; }
+  ol.checks > li::before{ counter-increment:c; content:counter(c); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--cyan2),var(--cyan)); color:#04121f; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  ol.checks > li > ul.pts{ margin:12px 0 4px; }
+
+  .cta{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px; text-align:center; margin:36px 0 10px; }
+  .cta h3{ font-size:22px; font-weight:700; }
+  .cta p{ color:var(--muted); font-size:15px; margin:10px 0 18px; }
+  .btn{ display:inline-block; text-decoration:none; font-weight:600; font-size:16px; padding:13px 24px; border-radius:11px; background:var(--cyan); color:var(--navy0); }
+  .srcs{ font-size:13px; color:var(--muted); border-top:1px solid var(--line); margin-top:30px; padding-top:18px; }
+  .srcs a{ color:var(--cyan2); }
+  .disc{ font-size:12.5px; color:#6f819e; margin-top:16px; font-style:italic; }
+
+  footer{ border-top:1px solid var(--line); margin-top:30px; }
+  .foot-in{ max-width:1080px; margin:0 auto; padding:24px var(--gutter); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="315 215 405 425" role="img" aria-label="AlertaNodo">
+        <g fill="none" stroke="#01BBE8" stroke-width="10" stroke-linecap="round">
+          <path d="M 470.6 373.5 A 50 50 0 1 1 555.4 373.5" /><path d="M 449.1 393.4 A 79 79 0 1 1 576.9 393.4" /><path d="M 429.5 417.1 A 109 109 0 1 1 596.5 417.1" />
+        </g>
+        <circle cx="513" cy="347" r="26" fill="#F57B0E" />
+        <path fill="#01BBE8" d="M 472 396 L 333 622 L 384 622 L 413 573 L 508 573 L 485 535 L 436 535 L 471 476 L 561 622 L 611 622 Z" />
+        <path fill="#FEFEFF" d="M 492 387 L 544 387 L 657 540 L 657 394 L 699 394 L 699 622 L 664 622 L 565 485 L 565 505 Z" />
+      </svg>
+      <span class="bname">Alerta<b>Nodo</b></span>
+    </a>
+    <div class="nav-links"><a href="/blog/">Blog</a><a href="/">Inicio</a></div>
+  </div>
+</nav>
+
+<article class="wrap">
+  <div class="crumb"><a href="/">Inicio</a> › <a href="/blog/">Blog</a> › Radar de seguridad</div>
+  <div class="tag-line">Radar de seguridad</div>
+  <h1>SonicWall SMA1000: fallo ya explotado en la consola de gestión. Qué actualizar y qué revisar</h1>
+  <div class="meta"><time datetime="2026-12-30">Publicado el 30 de diciembre de 2026</time> · por Carlos Gil, AlertaNodo · 4 min de lectura</div>
+
+  <p class="lead">El lunes 28 de diciembre, CISA añadió a su catálogo de vulnerabilidades explotadas (KEV) el fallo <code>CVE-2026-152654</code> de los equipos de acceso remoto SonicWall SMA1000, con fecha límite del 31 de diciembre para las agencias federales de EE. UU. Si tú o alguno de tus clientes tenéis uno de estos equipos, conviene actualizar ya, comprobar que su consola de gestión y el SSH no responden desde internet y revisar si hay señales de intrusión, aunque el equipo ya esté actualizado.</p>
+
+  <h2>Qué ha pasado</h2>
+  <p>El fallo está en la API REST de la consola de gestión de los SMA1000. Según el <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener">aviso SNWLID-2026-0024 de SonicWall</a>, publicado el 17 de diciembre, un atacante remoto sin autenticar que pueda llegar a la interfaz de gestión puede leer la configuración del equipo y cambiar ajustes relevantes para la seguridad. Si además el SSH es accesible, el atacante puede llegar a tomar el control del sistema operativo. SonicWall le asigna una puntuación CVSS de 9.8 (crítica).</p>
+  <p>Cuando publicó el aviso, SonicWall indicó que conocía «intentos de explotación sospechosos», pero que la explotación en sistemas de clientes seguía sin confirmar. Ese aviso no se ha actualizado desde el 17 de diciembre. El 28 de diciembre, <a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA añadió el fallo al KEV</a> «basándose en pruebas de explotación activa», junto con otros dos fallos. En la ficha del KEV, el uso en campañas de ransomware figura como «desconocido», y CISA marca que hace falta un triaje forense: es decir, además de parchear, comprobar si el equipo ya había sido comprometido.</p>
+
+  <h2>A qué equipos afecta</h2>
+  <ul class="pts">
+    <li><strong>Afectados:</strong> SMA1000 modelos 6210, 7210 y 8200v con firmware <code>12.4.3-03670</code> (platform-hotfix) o anterior.</li>
+    <li><strong>Versión corregida:</strong> <code>12.4.3-04052</code> (platform-hotfix) o posterior.</li>
+    <li><strong>No afectados, según SonicWall:</strong> los mismos modelos con firmware <code>12.5.0-03082</code> o versiones 12.5 anteriores, la funcionalidad SSL-VPN de los cortafuegos SonicWall y la línea SMA 100.</li>
+  </ul>
+  <p>Ojo con los números de versión: la <code>12.4.3-03670</code> es la versión afectada, no la corregida.</p>
+  <p>Según recoge <a href="https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a>, Shadowserver sigue casi 400 direcciones IP con huella de SMA1000 expuestas en internet, aunque algunas pueden estar ya parcheadas. Es una cifra de equipos visibles, no de equipos vulnerables.</p>
+
+  <h2>El matiz clave para pymes y MSPs</h2>
+  <p>Estos equipos dan acceso remoto (VPN) a la red de la empresa, así que quien controla su configuración puede abrir puertas que parecen accesos normales. Por eso el riesgo depende mucho de dos cosas que no siempre están a la vista: si la consola de gestión responde desde internet y si el SSH también es accesible.</p>
+  <p>Una revisión pasiva puede mostrar si el equipo, su puerto de gestión o su SSH aparecen en índices públicos de internet. Que no aparezcan no garantiza que estén cerrados: confírmalo en el cortafuegos. Desde fuera tampoco se puede confirmar la versión exacta instalada, si el parche está aplicado ni si alguien entró antes. Eso requiere mirar dentro del equipo.</p>
+
+  <h2>Qué comprobar y aplicar hoy</h2>
+  <ol class="checks">
+    <li><strong>Identificar los SMA1000</strong> propios o de clientes y anotar su modelo y versión de firmware.</li>
+    <li><strong>Actualizar a <code>12.4.3-04052</code> o posterior</strong> los que estén en <code>12.4.3-03670</code> o en una versión anterior de la rama 12.4.</li>
+    <li><strong>Restringir la gestión:</strong> permitir conexiones a la interfaz de gestión (TCP <code>8443</code>) solo desde redes de administración de confianza. SonicWall indica que nunca debe ser accesible desde internet.</li>
+    <li><strong>Bloquear el SSH entrante (TCP <code>22</code>)</strong> en el cortafuegos que hay delante del equipo. Si hace falta SSH, permitirlo solo desde direcciones concretas de administrador. SonicWall advierte de que no hay que fiarse de la configuración de SSH del propio equipo, porque el fallo permite cambiarla.</li>
+    <li><strong>Revisar señales de intrusión</strong>, sobre todo si la gestión estuvo alguna vez accesible desde redes no confiables, y también si ya has actualizado. SonicWall enumera estas:
+      <ul class="pts">
+        <li>Peticiones a la API de gestión desde direcciones ajenas a las redes de administración, sobre todo si tuvieron éxito sin un inicio de sesión de administrador asociado.</li>
+        <li>Exportaciones de configuración inesperadas.</li>
+        <li>Cambios en los ajustes de SSH o en sus listas de direcciones permitidas que no hizo ningún administrador.</li>
+        <li>Entradas desconocidas en las claves SSH autorizadas.</li>
+        <li>Inicios de sesión SSH desde direcciones desconocidas, sobre todo como root.</li>
+        <li>Cuentas, tareas programadas o scripts de arranque nuevos o modificados.</li>
+      </ul>
+    </li>
+  </ol>
+  <p>Nuestra recomendación: actualizar no deshace los cambios de un atacante. Si encuentras alguna de estas señales, aísla el equipo, conserva los registros, cambia las credenciales guardadas en él y activa tu respuesta a incidentes.</p>
+  <p>Las restricciones de acceso reducen la exposición, pero no corrigen el fallo: la solución es instalar el firmware corregido.</p>
+
+  <div class="cta">
+    <h3>¿Quieres ver qué expone tu organización (o tus clientes)?</h3>
+    <p>Hacemos una primera revisión pasiva de un dominio que autorices por escrito y te enseñamos el informe. Sin instalar nada y sin tocar tus sistemas.</p>
+    <a class="btn" href="mailto:carlos@alertanodo.com?subject=Revisi%C3%B3n%20pasiva%20AlertaNodo">Solicita una revisión →</a>
+  </div>
+
+  <div class="srcs">
+    <strong>Fuentes:</strong> <a href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024" target="_blank" rel="noopener">aviso SNWLID-2026-0024 de SonicWall PSIRT</a> (17 dic 2026), <a href="https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE" target="_blank" rel="noopener">nota de producto de SonicWall</a> (17 dic 2026), <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654" target="_blank" rel="noopener">catálogo KEV de CISA</a> y <a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">aviso de CISA del 28 dic 2026</a>, y <a href="https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> (29 dic 2026) para el dato de Shadowserver.
+    <div class="disc">Exposición potencial ≠ vulnerabilidad confirmada. Este artículo es informativo y no sustituye una auditoría profesional.</div>
+  </div>
+</article>
+
+<footer>
+  <div class="foot-in">
+    <span style="font-weight:600;color:var(--white)">AlertaNodo</span>
+    <span>Visibilidad pasiva de exposición externa · carlos@alertanodo.com</span>
+  </div>
+</footer>
+</body>
+</html>
